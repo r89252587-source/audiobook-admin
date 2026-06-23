@@ -1,0 +1,37 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  * { box-sizing: border-box; }
+  html, body, #root { height: 100%; margin: 0; }
+  body { background: #0a0a0a; color: #fff; font-family: 'DM Sans', sans-serif; }
+  ::-webkit-scrollbar { width: 4px; height: 4px; }
+  ::-webkit-scrollbar-track { background: #111; }
+  ::-webkit-scrollbar-thumb { background: #333; border-radius: 2px; }
+}
+
+@layer components {
+  .btn        { @apply px-4 py-2 rounded-lg font-medium text-sm transition-all duration-150 active:scale-95 disabled:opacity-40 disabled:cursor-not-allowed; }
+  .btn-brand  { @apply btn bg-brand text-white hover:bg-orange-500; }
+  .btn-ghost  { @apply btn bg-bg-3 text-ink-2 hover:bg-bg-4 hover:text-ink-1; }
+  .btn-danger { @apply btn bg-danger/10 text-danger hover:bg-danger/20; }
+
+  .card       { @apply bg-bg-2 border border-bg-4 rounded-xl; }
+  .input      { @apply w-full bg-bg-3 border border-bg-4 text-ink-1 rounded-lg px-3 py-2 text-sm outline-none focus:border-brand placeholder:text-ink-3 transition-colors; }
+  .label      { @apply text-ink-2 text-xs font-medium mb-1 block; }
+  .badge      { @apply inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-xs font-medium; }
+
+  .table-row  { @apply border-b border-bg-4 hover:bg-bg-3/50 transition-colors; }
+  .th         { @apply text-ink-3 text-xs font-medium uppercase tracking-wider px-4 py-3 text-left; }
+  .td         { @apply px-4 py-3 text-sm text-ink-1; }
+
+  .stat-card  { @apply card p-5 flex flex-col gap-2; }
+  .page-title { @apply font-display text-2xl font-bold text-ink-1; }
+}
+
+@keyframes fadeIn { from { opacity:0; transform:translateY(4px); } to { opacity:1; transform:translateY(0); } }
+.fade-in { animation: fadeIn 0.2s ease forwards; }
+
+@keyframes spin { to { transform: rotate(360deg); } }
+.spinner { animation: spin 0.8s linear infinite; }
